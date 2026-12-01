@@ -1,0 +1,6 @@
+{
+  "name": "Zlib Workbench",
+  "description": "Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
