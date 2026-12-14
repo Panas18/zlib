@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Compressed Payload Viewer",
+  "version": "0.1.0",
+  "description": "View decompressed payloads from configured model-driven app form fields.",
+  "permissions": ["activeTab", "scripting", "clipboardWrite"],
+  "action": {
+    "default_title": "View decompressed payload",
+    "default_popup": "popup.html"
+  }
+}

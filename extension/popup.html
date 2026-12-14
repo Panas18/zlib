@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compressed Payload Viewer</title>
+    <style>
+      body {
+        box-sizing: border-box;
+        width: 440px;
+        max-height: 600px;
+        margin: 0;
+        padding: 18px;
+        background: #f5f7fb;
+        color: #172033;
+        font: 13px/1.5 system-ui, -apple-system, sans-serif;
+      }
+      header { margin-bottom: 16px; }
+      .eyebrow {
+        margin: 0 0 3px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.3;
+      }
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px;
+        margin-bottom: 10px;
+        padding: 4px;
+        border: 1px solid #e0e5ee;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .toolbar-label {
+        margin: 0 8px;
+        color: #64748b;
+        font-size: 12px;
+      }
+      .view-controls {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      button {
+        border: 0;
+        border-radius: 6px;
+        padding: 6px 9px;
+        background: transparent;
+        color: #475569;
+        font: inherit;
+        cursor: pointer;
+      }
+      button[aria-pressed="true"] {
+        background: #e9efff;
+        color: #254cb8;
+        font-weight: 650;
+      }
+      #copy {
+        background: #254cb8;
+        color: #fff;
+        font-weight: 650;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: .5;
+      }
+      button:focus-visible {
+        outline: 2px solid #4774e6;
+        outline-offset: 2px;
+      }
+      #status {
+        min-height: 20px;
+        margin: 0 0 8px;
+        color: #64748b;
+        font-size: 12px;
+      }
+      #payload {
+        overflow: auto;
+        max-height: 260px;
+        margin: 0;
+        padding: 14px;
+        border: 1px solid #e0e5ee;
+        border-radius: 8px;
+        background: #fff;
+        color: #1e293b;
+        font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      #payload:empty {
+        display: none;
+      }
+      #status[data-error="true"] {
+        color: #b42318;
+      }
+      .manual {
+        margin: 0 0 12px;
+        padding: 12px;
+        border: 1px solid #e0e5ee;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .manual h2 {
+        margin: 0 0 3px;
+        font-size: 13px;
+      }
+      .manual p {
+        margin: 0 0 9px;
+        color: #64748b;
+        font-size: 11px;
+      }
+      .manual textarea {
+        box-sizing: border-box;
+        width: 100%;
+        margin-bottom: 9px;
+        padding: 8px;
+        border: 1px solid #d5dce8;
+        border-radius: 6px;
+        resize: vertical;
+        color: #475569;
+        font: inherit;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .manual-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .manual-actions button {
+        border: 1px solid #d5dce8;
+        background: #f8faff;
+        color: #254cb8;
+        font-size: 12px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Model-driven app</p>
+      <h1>Decompressed payload</h1>
+    </header>
+    <section class="manual" aria-labelledby="manual-title">
+      <h2 id="manual-title">Manual text</h2>
+      <p>Enter text to compress, or Base64 to decompress.</p>
+      <textarea id="manual-input" rows="4" aria-label="Text to compress or Base64 to decompress" placeholder="Enter text or paste Base64…"></textarea>
+      <div class="manual-actions">
+        <button id="compress-text" type="button" disabled>Compress</button>
+        <button id="decompress-text" type="button" disabled>Decompress</button>
+      </div>
+    </section>
+    <div class="toolbar">
+      <div class="view-controls" role="group" aria-label="Payload view">
+        <button id="json-view" type="button" aria-pressed="true">Formatted JSON</button>
+        <button id="mapped-view-button" type="button" aria-pressed="false" disabled>Mapped payload</button>
+      </div>
+      <button id="copy" type="button" disabled>Copy output</button>
+    </div>
+    <p id="status" role="status">Reading configured form field…</p>
+    <pre id="payload" aria-label="Decompressed payload JSON"></pre>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
