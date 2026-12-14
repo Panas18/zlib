@@ -3,18 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Zlib Workbench — Text Compression & Ratio Inspector</title>
-    <meta
-      name="description"
-      content="Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection."
-    />
-    <meta property="og:title" content="Zlib Workbench — Text Compression & Ratio Inspector" />
-    <meta
-      property="og:description"
-      content="Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection."
-    />
+    <title>Zlib, Gzip &amp; Deflate Online Compressor - Zlib Workbench</title>
+    <meta name="description" content="Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection." />
+    <link rel="canonical" href="https://zlib.vercel.app/" />
+    <meta name="theme-color" content="#1d4ed8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Zlib Workbench" />
+    <meta property="og:url" content="https://zlib.vercel.app/" />
+    <meta property="og:title" content="Zlib, Gzip &amp; Deflate Online Compressor - Zlib Workbench" />
+    <meta property="og:description" content="Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection." />
+    <meta property="og:image" content="https://zlib.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Zlib, Gzip &amp; Deflate Online Compressor - Zlib Workbench" />
+    <meta name="twitter:description" content="Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection." />
+    <meta name="twitter:image" content="https://zlib.vercel.app/og-image.png" />
+    <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Zlib Workbench", "url": "https://zlib.vercel.app/", "description": "Compress and decompress text using zlib, deflate, and gzip with real-time compression ratio analysis and header inspection.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is my data uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression and decompression run entirely in your browser using pako, so text and files never leave your device."}}, {"@type": "Question", "name": "What is the difference between zlib and gzip?", "acceptedAnswer": {"@type": "Answer", "text": "Both wrap DEFLATE data. Zlib uses a 2-byte header and an Adler-32 checksum, while gzip uses a 10-byte header with optional metadata and a CRC-32 checksum. Gzip is common for files and HTTP, zlib for in-app streams."}}, {"@type": "Question", "name": "Which compression level should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Level 6 is the usual default balance. Level 9 gives the smallest output but is slower, and level 1 is fastest. The level matrix shows the exact size for every level on your input."}}, {"@type": "Question", "name": "Why does decompression fail with an incorrect header check?", "acceptedAnswer": {"@type": "Answer", "text": "The selected format does not match the data. Try raw deflate if there is no header, gzip if the bytes start with 1F 8B, or zlib if they start with 78."}}, {"@type": "Question", "name": "How is the compression ratio calculated?", "acceptedAnswer": {"@type": "Answer", "text": "The ratio is the original UTF-8 byte size divided by the compressed byte size, so higher means better compression. Space savings is shown as a percentage of the original size."}}]}]</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,8 +31,18 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:720px;margin:48px auto;padding:0 16px;font-family:sans-serif;color:#0f172a">
+        <h1>Zlib, Gzip &amp; Deflate Compressor and Ratio Analyzer</h1>
+        <p>Compress UTF-8 text into RFC 1950 zlib, raw deflate (RFC 1951), or gzip (RFC 1952) streams, inspect framing headers, and decompress base64 or hex payloads back to plain text. Everything runs locally in your browser.</p>
+        <ul>
+          <li>Zlib, gzip, and raw deflate compression at levels 0-9</li>
+          <li>Decompress base64, base64url, hex, or uploaded files</li>
+          <li>Compression ratio, space savings, and per-level size matrix</li>
+          <li>Header and checksum inspector</li>
+        </ul>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -37,6 +37,29 @@ const LEVEL_LABELS: Record<CompressionLevel, string> = {
   9: '9 (Best)',
 };
 
+const FAQS = [
+  {
+    q: 'Is my data uploaded to a server?',
+    a: 'No. Compression and decompression run entirely in your browser using pako, so text and files never leave your device.',
+  },
+  {
+    q: 'What is the difference between zlib and gzip?',
+    a: 'Both wrap DEFLATE data. Zlib uses a 2-byte header and an Adler-32 checksum, while gzip uses a 10-byte header with optional metadata and a CRC-32 checksum. Gzip is common for files and HTTP, zlib for in-app streams.',
+  },
+  {
+    q: 'Which compression level should I use?',
+    a: 'Level 6 is the usual default balance. Level 9 gives the smallest output but is slower, and level 1 is fastest. The level matrix shows the exact size for every level on your input.',
+  },
+  {
+    q: 'Why does decompression fail with an incorrect header check?',
+    a: 'The selected format does not match the data. Try raw deflate if there is no header, gzip if the bytes start with 1F 8B, or zlib if they start with 78.',
+  },
+  {
+    q: 'How is the compression ratio calculated?',
+    a: 'The ratio is the original UTF-8 byte size divided by the compressed byte size, so higher means better compression. Space savings is shown as a percentage of the original size.',
+  },
+];
+
 export default function App() {
   const [mode, setMode] = useState<'compress' | 'decompress'>('compress');
   const [compressFormat, setCompressFormat] = useState<CompressionFormat>('zlib');
@@ -386,7 +409,7 @@ export default function App() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 text-balance">
-                Zlib Text Compression &amp; Ratio Analyzer
+                Zlib, Gzip &amp; Deflate Compressor and Ratio Analyzer
               </h1>
               <p className="mt-1 text-sm text-slate-600 max-w-2xl">
                 Compress UTF-8 text into RFC 1950 zlib, raw deflate, or gzip streams, inspect
@@ -743,6 +766,51 @@ export default function App() {
           onRestoreHistory={handleRestoreHistory}
           onClearHistory={() => setHistory([])}
         />
+        {/* Reference content: formats, how-to and FAQ (mirrored in index.html JSON-LD) */}
+        <section
+          aria-labelledby="guide-heading"
+          className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 space-y-8 text-sm text-slate-700 leading-relaxed"
+        >
+          <div className="space-y-3">
+            <h2 id="guide-heading" className="text-lg font-semibold text-slate-900">
+              Zlib vs Gzip vs Deflate
+            </h2>
+            <p>
+              All three formats use the same DEFLATE algorithm (LZ77 plus Huffman coding) and differ
+              only in framing. <strong>Raw deflate</strong> (RFC 1951) is the bare compressed stream
+              with no header or checksum. <strong>Zlib</strong> (RFC 1950) wraps deflate in a 2-byte
+              header (usually <code className="font-mono">78 9C</code>) and appends an Adler-32
+              checksum. <strong>Gzip</strong> (RFC 1952) adds a 10-byte header starting with{' '}
+              <code className="font-mono">1F 8B</code>, optional metadata, and a CRC-32 plus original
+              size trailer.
+            </p>
+          </div>
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-slate-900">
+              How to decompress zlib or base64 data
+            </h2>
+            <ol className="list-decimal pl-5 space-y-1">
+              <li>Switch the workbench to Decompress mode.</li>
+              <li>Paste the payload as base64 or hex, or upload the compressed file.</li>
+              <li>Pick zlib, gzip, or raw deflate to match the stream framing.</li>
+              <li>Read the decoded UTF-8 text and inspect the parsed header bytes.</li>
+            </ol>
+          </div>
+          <div className="space-y-3">
+            <h2 className="text-lg font-semibold text-slate-900">Frequently asked questions</h2>
+            <div className="divide-y divide-slate-200 border-y border-slate-200">
+              {FAQS.map((faq) => (
+                <details key={faq.q} className="group py-3">
+                  <summary className="cursor-pointer font-medium text-slate-900 list-none flex justify-between gap-4">
+                    {faq.q}
+                    <span aria-hidden="true" className="text-slate-400 group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p className="mt-2 text-slate-600">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
       </main>
 
       {/* Quiet Footer */}
